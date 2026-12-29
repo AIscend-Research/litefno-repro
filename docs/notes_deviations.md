@@ -45,8 +45,10 @@ in the source HDF5s are ordered by any meaningful property.
 
 ## Similarities with paper (confirmed in configs)
 - Base model settings match the paper defaults: `layers=8`, `width=64`, and
-  `rank=32` for LiteFNO or `modes=12` for FNO-S (`configs/experiments/base_*.yaml`).
+  `rank=32` or `modes=12` for FNO-S (`configs/experiments/base_*.yaml`). This rank
+  is the number of bottleneck channels in the CNN control. The spectral LiteFNO has
+  77 CP components per layer.
 - Optimizer settings match the paper: AdamW with `lr=1e-3` and a step LR schedule
   every 100 epochs (`gamma=0.5`).
-- Training length matches the paper default: `epochs=500`.
+- Training length does not match: we use `epochs=200` and the paper uses 500.
 - Evaluation windows align with reported VRMSE windows: `6-12` and `13-30`.

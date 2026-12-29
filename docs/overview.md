@@ -1,12 +1,12 @@
 # Project Overview
 
-This repository is an in-progress, from-scratch attempt to reproduce the Lightweight Fourier Neural Operator (LiteFNO) for time-dependent partial differential equations. **The current code does not yet reproduce LiteFNO.** The class named `LiteFNO` is a low-rank CNN placeholder and does not implement the paper's spectral convolution, CP low-rank factorization, or transduction stage. The FNO-S spectral baseline is implemented.
+This repository is a from-scratch reimplementation of the Lightweight Fourier Neural Operator (LiteFNO) for time-dependent partial differential equations, with a CNN control that the original paper does not have. **LiteFNO is only partly reproduced.** The spectral model with CP-factorized weights was built and trained at 32x32, and the transduction stage was not implemented. The class named `LiteFNO` is the CNN control. The spectral model is built in `scripts/build_seeds_notebook.py`.
 
 ## Goals
 
-- Complete a faithful implementation of LiteFNO and compare it with the FNO-S baseline and a parameter-matched CNN.
+- Rebuild LiteFNO from the original paper's description and compare it with a compact CNN under one protocol.
 - Document experimental details, preprocessing, hyperparameters, model sizes, and metrics.
-- Extend the work toward low-resource settings (smaller ranks, quantization, robustness, explainability) after the core comparison is valid.
+- Extend the work toward low-resource settings (smaller ranks, quantization, robustness, explainability).
 
 ## Repository layout
 
@@ -20,8 +20,8 @@ This repository is an in-progress, from-scratch attempt to reproduce the Lightwe
 
 1. **Setup:** environment and dependencies.
 2. **Data preparation:** download and preprocess The Well datasets.
-3. **Implementation and reproduction:** complete the spectral LiteFNO architecture and compare it with FNO-S and CNN baselines using a documented protocol.
+3. **Implementation and reproduction:** the spectral LiteFNO and the CNN control are compared over three seeds. The transduction stage and 64x64 runs are not done.
 4. **Extensions:** low-rank sweeps, quantization, robustness, and explainability.
-5. **Writing:** report results and limitations after a valid implementation and evaluation are complete.
+5. **Writing:** our paper is in review at ReScience C ([issue 111](https://github.com/ReScience/submissions/issues/111)).
 
-See [reproducibility_findings.md](reproducibility_findings.md) for the present implementation status and the criteria needed before results can be interpreted as a LiteFNO reproduction.
+See [reproducibility_findings.md](reproducibility_findings.md) for what was built, what was not, and the limits of the result.

@@ -1,7 +1,7 @@
 # To be filled by the author(s) at the time of submission
 # -------------------------------------------------------
 
-title: "LiteFNO Reproducibility Attempt: Current Implementation Status and Validation Plan"
+title: "[Re] Reimplementing LiteFNO with a CNN Control: An Inconclusive Test of Fourier Inductive Bias at Low Resolution"
 
 # List of authors
 authors:
@@ -88,7 +88,7 @@ replication:
   - url: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_287.pdf"
 
 # Abstract
-abstract: "This repository documents an in-progress, from-scratch attempt to reproduce LiteFNO (Ahn et al., 2025), a lightweight Fourier Neural Operator for time-dependent partial differential equations. The FNO-S spectral baseline is implemented, but the class currently named LiteFNO is a low-rank CNN placeholder that lacks the paper's spectral convolution, CP low-rank factorization, and transduction stage. Metrics and checkpoints associated with this placeholder do not constitute a reproduction of LiteFNO and cannot support conclusions about its performance or Fourier inductive bias. The repository records these limitations, preprocessing deviations and fixes, and the work required for a valid architecture-level comparison. A faithful implementation and documented evaluation are needed before performance conclusions can be drawn."
+abstract: "We study LiteFNO, a lightweight Fourier Neural Operator for time-dependent PDEs, by reimplementing it from scratch (no public implementation of the described architecture was available) and adding a compact non-spectral control absent from the original paper: a low-rank bottleneck CNN (107,842 parameters vs. 179,666 for our LiteFNO). We did not reproduce the transduction stage and work at 32×32 resolution (16 Fourier modes per axis; the paper uses 64×64), so our numbers are not directly comparable to the paper’s. In a matched three-seed comparison (both arms trained together on the same 320 Gray-Scott trajectories from two regimes, in fp32 with identical optimisation, and tested on the same 20 maze trajectories), the CNN has lower one-step VRMSE on every seed (0.0105 ± 0.0001 vs. 0.0132 ± 0.0004). Its rollout error is lower on average (6:12 window 0.252 ± 0.027 vs. 0.272 ± 0.049), but the ordering flips with the seed. Re-evaluating the archived checkpoints, LiteFNO is better on every seed only under strong input noise and on the spirals regime. Because the coarse grid may leave the spectral layers no room to help, the experiment is inconclusive about LiteFNO’s Fourier inductive bias. An earlier single-run comparison favouring LiteFNO was unmatched (its CNN had three times more training data, fp16 and a larger batch) and is kept only as a historical note. LiteFNO uses all its Fourier modes; removing modes degrades accuracy. We did not test the paper’s “compact beats dense” thesis."
 
 # Bibliography
 bibliography: bibliography.bib
