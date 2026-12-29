@@ -7,17 +7,16 @@
 
 ## This project in simple terms
 
-This repository is an **in-progress reproduction attempt**. It does **not yet reproduce LiteFNO**.
+We rebuilt LiteFNO from the paper's description and compared it with a smaller CNN. LiteFNO is **only partly reproduced**.
 
-- The FNO-S spectral baseline is implemented.
-- The class currently named `LiteFNO` is a low-rank CNN placeholder, not the paper's spectral architecture.
-- Metrics and checkpoints associated with that placeholder are not evidence about LiteFNO's performance and cannot establish whether Fourier structure gives an advantage.
+- Our LiteFNO has the Fourier-domain operations and the low-rank factorization. It does not have the transduction stage.
+- The class named `LiteFNO` is the CNN. The spectral LiteFNO is built in [`scripts/build_seeds_notebook.py`](../scripts/build_seeds_notebook.py).
+- On the Gray-Scott maze test set at 32x32, the CNN had the lower one-step error on all three seeds. On longer rollouts the order changed with the seed.
+- This does not settle whether Fourier structure gives an advantage, because the coarse grid and our 16-mode setting may hide it.
 
-See [the reproducibility notes](reproducibility_findings.md) for the exact status and remaining requirements.
+See [the reproducibility notes](reproducibility_findings.md) for the details and the limits.
 
 ## What remains
 
-- Implement LiteFNO's spectral convolution and CP low-rank factorization, and determine how to handle the paper's transduction stage.
-- Re-run experiments with documented, paper-aware settings and compare with the reported results and the FNO-S and CNN baselines.
-- Re-run affected preprocessing experiments after the fixes documented in [notes_deviations.md](notes_deviations.md).
-- Report conclusions only after the implementation and comparisons support them.
+- Implement the paper's transduction stage.
+- Train LiteFNO and the CNN at the paper's 64x64 resolution and on more datasets.

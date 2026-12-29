@@ -1,6 +1,6 @@
 # Reproduction guide
 
-This document describes the intended workflow for a LiteFNO reproduction. **The current code does not yet reproduce LiteFNO:** the class named `LiteFNO` is a low-rank CNN placeholder, not the paper's spectral architecture. Running the training command below therefore does not reproduce the paper or support claims about LiteFNO's performance. See [reproducibility_findings.md](reproducibility_findings.md) before interpreting any outputs.
+This document describes the command-line workflow, which trains the FNO-S baseline and the CNN control. **The class named `LiteFNO` is the CNN control.** The spectral LiteFNO is trained in [`notebooks/headline_3seed.ipynb`](../notebooks/headline_3seed.ipynb). See [reproducibility_findings.md](reproducibility_findings.md) before interpreting any outputs.
 
 ## 1. Prepare data
 
@@ -13,7 +13,7 @@ litefno preprocess --config configs/datasets/gray_scott_reaction_diffusion.yaml
 
 Repeat for each dataset you plan to evaluate.
 
-## 2. Baseline and incomplete LiteFNO placeholder
+## 2. FNO-S baseline and CNN control
 
 FNO-S baseline:
 
@@ -21,7 +21,7 @@ FNO-S baseline:
 litefno train --config configs/experiments/fno_s_gray_scott_reaction_diffusion.yaml
 ```
 
-The current `litefno` configuration trains the CNN placeholder. It is shown here only to document the current pipeline; it must not be treated as a LiteFNO run until the architecture is implemented.
+The `litefno` configuration trains the CNN control:
 
 ```bash
 litefno train --config configs/experiments/litefno_gray_scott_reaction_diffusion.yaml
@@ -32,13 +32,13 @@ litefno train --config configs/experiments/litefno_gray_scott_reaction_diffusion
 The base configs currently include these settings, which the project intends to compare against the paper:
 
 - `layers`: 8
-- `width`: 64/128/160
-- `rank`: 32/48 (placeholder config labelled LiteFNO)
+- `width`: 64
+- `rank`: 32 (CNN control, config labelled `litefno`)
 - `modes`: 12 (FNO-S)
 - `optimizer`: AdamW, `lr=1e-3`, step LR every 100 epochs (`gamma=0.5`)
-- `epochs`: 500
+- `epochs`: 200
 
-Matching config values do not make the placeholder architecture equivalent to LiteFNO.
+Matching config values do not make the CNN control equivalent to LiteFNO.
 
 Use CLI overrides to sweep widths/ranks:
 
@@ -48,7 +48,7 @@ litefno train --config configs/experiments/litefno_gray_scott_reaction_diffusion
   --set model.rank=48
 ```
 
-## 4. Metrics to report after implementing LiteFNO
+## 4. Metrics to report
 
 The logger writes JSONL records that include:
 
