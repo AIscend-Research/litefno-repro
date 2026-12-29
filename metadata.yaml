@@ -56,7 +56,7 @@ affiliations:
 
   - code: 4
     name: Seoul International School
-    address: Seoul, South Korea
+    address: Seongnam, South Korea
 
   - code: 5
     name: Heritage High School
@@ -85,7 +85,7 @@ data: []
 replication:
   - cite: "Ahn, D., Chandran, S., Leibovici, D., Kovachki, N., Papalexakis, E. E., & Kossaifi, J. (2025). Lightweight Fourier neural operator for time-dependent partial differential equations. In Machine Learning and the Physical Sciences Workshop (ML4PS), NeurIPS 2025."
   - doi: null   # non-archival workshop; no DOI assigned
-  - url: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_287.pdf"
+  - url: "https://openreview.net/forum?id=8cPf5EHK5G"
 
 # Abstract
 abstract: "We study LiteFNO, a lightweight Fourier Neural Operator for time-dependent PDEs, by reimplementing it from scratch (no public implementation of the described architecture was available) and adding a compact non-spectral control absent from the original paper: a low-rank bottleneck CNN (107,842 parameters vs. 179,666 for our LiteFNO). We did not reproduce the transduction stage and work at 32×32 resolution (16 Fourier modes per axis; the paper uses 64×64), so our numbers are not directly comparable to the paper’s. In a matched three-seed comparison (both arms trained together on the same 320 Gray-Scott trajectories from two regimes, in fp32 with identical optimisation, and tested on the same 20 maze trajectories), the CNN has lower one-step VRMSE on every seed (0.0105 ± 0.0001 vs. 0.0132 ± 0.0004). Its rollout error is lower on average (6:12 window 0.252 ± 0.027 vs. 0.272 ± 0.049), but the ordering flips with the seed. Re-evaluating the archived checkpoints, LiteFNO is better on every seed only under strong input noise and on the spirals regime. Because the coarse grid may leave the spectral layers no room to help, the experiment is inconclusive about LiteFNO’s Fourier inductive bias. An earlier single-run comparison favouring LiteFNO was unmatched (its CNN had three times more training data, fp16 and a larger batch) and is kept only as a historical note. LiteFNO uses all its Fourier modes; removing modes degrades accuracy. We did not test the paper’s “compact beats dense” thesis."
@@ -94,10 +94,10 @@ abstract: "We study LiteFNO, a lightweight Fourier Neural Operator for time-depe
 bibliography: bibliography.bib
 
 # Article type
-type: Reproduction
+type: Replication
 
 # Domain
-domain: Scientific Machine Learning
+domain: Machine Learning
 
 # Language
 language: Python
@@ -123,7 +123,7 @@ contributors:
 
 # This information will be provided by the editor
 dates:
-  - received:  November 1, 2018
+  - received:  June 22, 2026
   - accepted:
   - published:
 

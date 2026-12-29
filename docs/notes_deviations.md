@@ -43,12 +43,18 @@ in the source HDF5s are ordered by any meaningful property.
 - [x] Fixed
 - [ ] Re-run with fix and compared to buggy baseline
 
+Both fixes (commit `fcde147`, 25 May 2026) are older than the first run logs
+(30 May 2026).
+
 ## Similarities with paper (confirmed in configs)
-- Base model settings match the paper defaults: `layers=8`, `width=64`, and
-  `rank=32` or `modes=12` for FNO-S (`configs/experiments/base_*.yaml`). This rank
-  is the number of bottleneck channels in the CNN control. The spectral LiteFNO has
-  77 CP components per layer.
+- Base model settings match the paper defaults: `layers=8` and `width=64`
+  (`configs/experiments/base_*.yaml`).
 - Optimizer settings match the paper: AdamW with `lr=1e-3` and a step LR schedule
   every 100 epochs (`gamma=0.5`).
-- Training length does not match: we use `epochs=200` and the paper uses 500.
 - Evaluation windows align with reported VRMSE windows: `6-12` and `13-30`.
+
+## Differences from the paper
+- Our FNO-S uses 12 modes per axis. The original paper's Table 5 lists 32 and 16.
+- The CNN's rank of 32 is a number of channels, not a CP rank. Arm A has 77 CP
+  components per layer.
+- We train for 200 epochs, not 500.

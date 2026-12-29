@@ -32,8 +32,8 @@ litefno train --config configs/experiments/litefno_gray_scott_reaction_diffusion
 The base configs currently include these settings, which the project intends to compare against the paper:
 
 - `layers`: 8
-- `width`: 64/128/160
-- `rank`: 32/48 (CNN control, config labelled `litefno`)
+- `width`: 64
+- `rank`: 32 (CNN control, config labelled `litefno`)
 - `modes`: 12 (FNO-S)
 - `optimizer`: AdamW, `lr=1e-3`, step LR every 100 epochs (`gamma=0.5`)
 - `epochs`: 200

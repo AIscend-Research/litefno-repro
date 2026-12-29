@@ -11,12 +11,15 @@ description (initial commit by the team, scaffolding/stubs added with a coding
 assistant). It is **not** a fork of, and does not run, the authors' released
 code. Therefore we make **no claims** about the correctness or contents of the
 authors' official implementation (`anonymous.4open.science/r/LFNO`); any
-statements here concern only our own reimplementation.
+statements here concern only our own reimplementation. The abstract of the
+original paper gives that address for its code and dataset. The link had expired
+when checked on 29 December 2026.
 
 ## Current implementation status
 
 Our paper compares three models, which it calls arms. Parameter counts are for
-Gray-Scott.
+Gray-Scott. Arm A counts each complex weight once, and Arm C counts it as two
+real numbers.
 
 - **Arm A, LiteFNO** (`build_real_litefno` in
   [../scripts/build_seeds_notebook.py](../scripts/build_seeds_notebook.py)): an
@@ -34,9 +37,9 @@ Gray-Scott.
   its name.
 
 - **Arm C, FNO-S** ([../src/litefno/models/fno_s.py](../src/litefno/models/fno_s.py)): a
-  genuine spectral FNO (uses `torch.fft.rfft2`, complex spectral weights, mode
-  truncation) with dense weights. It has 9,470,786 parameters, against 176,968
-  for the original paper's FNO-S.
+  spectral FNO (uses `torch.fft.rfft2`, complex spectral weights, mode
+  truncation) with dense weights. It has 9,470,786 parameters. It is not the
+  original paper's FNO-S, which is low-rank and has 176,968.
 
 Arms A and B were trained together on Gray-Scott over seeds 0, 1 and 2. The
 per-seed results are in
@@ -59,7 +62,8 @@ only on Gray-Scott.
 - Runs at 64x64 under the original protocol, so that the results can be compared
   with the **original paper's reported numbers** (Tables 6/7).
 - Arm A runs on the original paper's other seven datasets.
-- An FNO-S of the original size, to test the original claim that compact models
+- The original paper's own baselines: its low-rank FNO-S (176,968 parameters) and
+  its dense FNO-ST (Full). We did not test the original claim that compact models
   beat dense ones.
 
 ## Protocol notes and deviations
@@ -76,8 +80,15 @@ LiteFNO is **only partly reproduced**: the spectral CP-factorized model was buil
 and trained, and the transduction stage was not implemented.
 
 The comparison with the CNN is inconclusive about LiteFNO's Fourier inductive
-bias. The CNN has the lower one-step VRMSE on every seed (0.0105 ± 0.0001 against
-0.0132 ± 0.0004), and the rollout order changes with the seed. A 32x32 grid
-leaves 16 Fourier modes per axis, which may hide any benefit of the spectral
-layers. Both arms were trained on two of the six Gray-Scott regimes and tested on
-one, and the CNN has 40% fewer parameters than Arm A.
+bias. On the 20 maze test trajectories, the CNN has the lower one-step VRMSE on
+every seed (0.0105 ± 0.0001 against 0.0132 ± 0.0004), and the rollout order
+changes with the seed. Arm A keeps 16 Fourier modes per axis (frequencies up to
+8), about half of what a 32x32 grid has. The coarse grid and this setting may
+hide any benefit of the spectral layers. The CNN has 40% fewer parameters than
+Arm A.
+
+Both arms were trained on two of the six Gray-Scott regimes and tested on one of
+them, maze. The paper also tests them on all six regimes, where their one-step
+errors are level overall. The CNN's error is lower on gliders, maze and spots,
+LiteFNO's is lower on spirals, and on bubbles and worms the order changes with
+the seed.

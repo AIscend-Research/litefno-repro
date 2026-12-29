@@ -1,6 +1,6 @@
 # Project Overview
 
-This repository is a from-scratch reimplementation of the Lightweight Fourier Neural Operator (LiteFNO) for time-dependent partial differential equations, with a CNN control that the original paper does not have. **LiteFNO is only partly reproduced.** The spectral model with CP-factorized weights was built and trained at 32x32, and the transduction stage was not implemented. The class named `LiteFNO` is the CNN control. The spectral model is built in `scripts/build_seeds_notebook.py`.
+This repository is a from-scratch reimplementation of the Lightweight Fourier Neural Operator (LiteFNO) for time-dependent partial differential equations, with a compact CNN control that the original paper does not have. **LiteFNO is only partly reproduced.** The spectral model with CP-factorized weights was built and trained at 32x32, and the transduction stage was not implemented. The class named `LiteFNO` is the CNN control. The spectral model is built in `scripts/build_seeds_notebook.py`.
 
 ## Goals
 
